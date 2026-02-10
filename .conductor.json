@@ -1,0 +1,29 @@
+{
+  "$schema": "./config/conductor.schema.json",
+  "version": "0.1.0",
+  "tickets": {
+    "provider": "none"
+  },
+  "thoughts": {
+    "projectName": "openclaw",
+    "dirs": {
+      "tickets": "shared/tickets",
+      "plans": "shared/plans",
+      "techPlans": "shared/tech-plans",
+      "research": "shared/research",
+      "handoffs": "shared/handoffs",
+      "images": "shared/images"
+    }
+  },
+  "git": {
+    "organization": "openclaw",
+    "repositorySearchPaths": ["${HOME}/dev/openclaw", "${HOME}/dev", "."]
+  },
+  "workflow": {
+    "storyPointsPerDay": 1,
+    "maxStoryPointsPerTicket": 5,
+    "targetEpicPoints": 10,
+    "maxEpicPoints": 15,
+    "sprintDurationWeeks": 2
+  }
+}

@@ -71,3 +71,7 @@ USER.md
 
 # local tooling
 .serena/
+
+# Conductor
+.conductor.local.json
+thoughts/
