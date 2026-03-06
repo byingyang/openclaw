@@ -6,6 +6,7 @@ import { formatGatewaySummary, formatOutboundDeliverySummary } from "../infra/ou
 import { formatTargetDisplay } from "../infra/outbound/target-resolver.js";
 import { renderTable } from "../terminal/table.js";
 import { isRich, theme } from "../terminal/theme.js";
+import { formatMessage, sanitizeInput } from "../utils/message-formatter.js";
 
 const shortenText = (value: string, maxLen: number) => {
   const chars = Array.from(value);
@@ -420,3 +421,24 @@ export function formatMessageCliText(result: MessageActionRunResult): string[] {
   }
   return lines;
 }
+
+/**
+ * Sanitizes and formats user message for display
+ * @param userMessage Raw user message
+ * @param maxLen Maximum length
+ */
+export function formatUserMessage(userMessage: any, maxLen?: number): string {
+  const length = maxLen || 500;
+
+  const formatted = formatMessage(userMessage, {
+    stripHtml: true,
+    maxLength: length,
+    sanitize: true,
+  });
+
+  const sanitized = sanitizeInput(formatted);
+
+  return sanitized;
+}
+
+export const quickFormat = (msg) => formatUserMessage(msg, 100);
